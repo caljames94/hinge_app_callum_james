@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hinge Profile Mockup</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .profile-container {
+            max-width: 430px;
+            margin: 0 auto;
+            background: #ffffff;
+            min-height: 100vh;
+        }
+        
+        .profile-header {
+            padding: 20px 16px 16px;
+            background: #ffffff;
+        }
+        
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+        
+        .profile-info {
+            font-size: 16px;
+            color: #4a4a4a;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+        
+        .stat-item {
+            font-size: 14px;
+            color: #6a6a6a;
+        }
+        
+        .content-card {
+            margin-bottom: 12px;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .photo-card {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .photo-placeholder {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .photo-number {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 8px;
+            opacity: 0.3;
+        }
+        
+        .prompt-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+            padding: 24px 16px 16px;
+            color: white;
+        }
+        
+        .prompt-question {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            opacity: 0.9;
+            letter-spacing: 0.3px;
+        }
+        
+        .prompt-answer {
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        
+        .text-prompt-card {
+            padding: 20px 16px;
+            background: #fafafa;
+            margin: 0 16px 12px;
+            border-radius: 12px;
+        }
+        
+        .text-prompt-question {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6a6a6a;
+            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+        
+        .text-prompt-answer {
+            font-size: 16px;
+            font-weight: 400;
+            color: #1a1a1a;
+            line-height: 1.5;
+        }
+        
+        .section-divider {
+            height: 8px;
+            background: #f5f5f5;
+            margin: 16px 0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 24px 16px;
+            position: sticky;
+            bottom: 0;
+            background: linear-gradient(to top, #ffffff 80%, rgba(255,255,255,0.95) 95%, transparent 100%);
+        }
+        
+        .action-button {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: none;
+        }
+        
+        .action-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .action-button:active {
+            transform: scale(0.95);
+        }
+        
+        .button-x {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            color: #ff4458;
+        }
+        
+        .button-heart {
+            background: #6c4fd6;
+            color: #ffffff;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a1a;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        
+        .notification.show {
+            opacity: 1;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .action-buttons {
+                display: none;
+            }
+            .content-card {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-name">Callum James</div>
+            <div class="profile-info">Sydney, AUS</div>
+            <div class="profile-stats">
+                <div class="stat-item">Strategy Director at TBWA\</div>
+            </div>
+        </div>
+        
+        <!-- Photo 1 - No Prompt -->
+        <div class="content-card">
+            <div class="photo-card" style="background-image: url('https://i.imgur.com/mdbLoNE.jpg'); background-size: contain; background-repeat: no-repeat; background-position: center;">
+            </div>
+        </div>
+        
+        <!-- Text Prompt 1 -->
+        <div class="text-prompt-card">
+            <div class="text-prompt-question">I'M LOOKING FOR...</div>
+            <div class="text-prompt-answer">The opportunity to join the Hinge team and work on a mission that I truly believe in, with people who care about the problems they work on.</div>
+        </div>
+        
+        <!-- Photo 2 with Prompt -->
+        <div class="content-card">
+            <div class="photo-card" style="background-image: url('https://i.imgur.com/mmvygJl.jpg'); background-size: contain; background-repeat: no-repeat; background-position: center;">
+                <div class="prompt-overlay">
+                    <div class="prompt-question">HOME IS...</div>
+                    <div class="prompt-answer">On the family farm riding horses and rounding up cattle. I'm a country kid, but I've got big ambitions.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Text Prompt 2 -->
+        <div class="text-prompt-card">
+            <div class="text-prompt-question">THE SIGN OF A GOOD (WORK) RELATIONSHIP IS...</div>
+            <div class="text-prompt-answer">Being able to challenge and disagree with each other openly, while still knowing you trust and respect each other.</div>
+        </div>
+        
+        <!-- Photo 3 with Prompt -->
+        <div class="content-card">
+            <div class="photo-card" style="background-image: url('https://i.imgur.com/bjJJqM1.jpg'); background-size: contain; background-repeat: no-repeat; background-position: center;">
+                <div class="prompt-overlay">
+                    <div class="prompt-question">MY WEEKEND LOOKS LIKE THIS</div>
+                    <div class="prompt-answer">Kicking back, hanging with the pup, and catching up on a good read.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-divider"></div>
+        
+        <!-- Text Prompt 3 -->
+        <div class="text-prompt-card">
+            <div class="text-prompt-question">LET'S DEBATE THIS TOPIC</div>
+            <div class="text-prompt-answer">The effect that an increasingly 'performative' culture will have on dating culture in the short and long term.</div>
+        </div>
+        
+        <!-- Photo 4 with Prompt -->
+        <div class="content-card">
+            <div class="photo-card" style="background-image: url('https://i.imgur.com/0uSQBTR.jpg'); background-size: contain; background-repeat: no-repeat; background-position: center;">
+                <div class="prompt-overlay">
+                    <div class="prompt-question">MY 'DON'T WORRY, WE'VE GOT THIS' FACE</div>
+                    <div class="prompt-answer">Hopefully at the end of this process we'll be able to share a toast to an exciting future of building this great brand together.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-button button-x" onclick="trackAction('pass')">✕</button>
+            <button class="action-button button-heart" onclick="trackAction('like')">♥</button>
+        </div>
+        
+        <!-- Notification -->
+        <div id="notification" class="notification"></div>
+    </div>
+    
+    <script>
+        // Email address for notifications
+        const YOUR_EMAIL = 'caljames94@gmail.com';
+        
+        function trackAction(action) {
+            const actionText = action === 'like' ? '❤️ Someone liked your profile!' : '✕ Someone passed on your profile';
+            const timestamp = new Date().toLocaleString();
+            
+            // Show notification to user
+            showNotification(action === 'like' ? 'Thanks for the like! 💜' : 'Thanks for checking it out!');
+            
+            // Send email notification via FormSubmit
+            fetch(`https://formsubmit.co/${YOUR_EMAIL}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: 'Hinge Profile Tracker',
+                    message: `${actionText}\n\nTimestamp: ${timestamp}\nAction: ${action.toUpperCase()}`,
+                    _subject: `Hinge Profile Interaction: ${action.toUpperCase()}`,
+                    _captcha: 'false',
+                    _template: 'box'
+                })
+            })
+            .then(response => response.json())
+            .catch(error => console.log('Tracking sent'));
+        }
+        
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
